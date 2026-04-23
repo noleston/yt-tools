@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nole Toolkit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <main class="main-area">
+    <header class="window-chrome" data-tauri-drag-region>
+      <div class="toolbar-utils toolbar-utils-leading">
+        <button class="toolbar-button" id="btn-toggle-log" title="Показать журнал" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6h12"></path>
+            <path d="M8 12h12"></path>
+            <path d="M8 18h12"></path>
+            <path d="M4 6h.01"></path>
+            <path d="M4 12h.01"></path>
+            <path d="M4 18h.01"></path>
+          </svg>
+        </button>
+        <button class="toolbar-button" id="btn-settings-advanced" title="Настройки экспорта">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c0 .66.39 1.26 1.01 1.51H21a2 2 0 0 1 0 4h-.59c-.62.25-1.01.85-1.01 1.49z"></path>
+          </svg>
+        </button>
+        <button class="toolbar-button" id="btn-theme" title="Сменить оформление">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+        <button class="toolbar-button" id="btn-about" title="О программе">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="window-drag-strip" data-tauri-drag-region></div>
+      <div class="window-controls">
+        <button class="toolbar-button window-control-button" id="btn-window-minimize" title="Свернуть окно">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="18" y2="12"></line>
+          </svg>
+        </button>
+        <button class="toolbar-button window-control-button window-control-close" id="btn-window-close" title="Закрыть окно">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="workspace-shell">
+        <div class="panel-grid">
+          <section class="editor-pane">
+            <div class="pane-heading">
+              <h2>Новая задача</h2>
+            </div>
+
+            <div class="editor-form">
+              <div class="section-group section-group-quiet input-section">
+                <textarea id="input-bulk" placeholder="Здесь могла быть ваша ссылка..." rows="6" aria-label="Ссылки"></textarea>
+                <div class="inline-actions">
+                  <button class="btn btn-secondary" id="btn-paste">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                      <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                    </svg>
+                    Вставить
+                  </button>
+                  <button class="btn btn-secondary" id="btn-load-file">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                      <polyline points="13 2 13 9 20 9"></polyline>
+                    </svg>
+                    Открыть файл
+                  </button>
+                  <div class="inline-export-options" aria-label="Параметры экспорта">
+                    <label class="check-label check-label-compact">
+                      <input type="checkbox" id="chk-comments" checked />
+                      <span>Комментарии</span>
+                    </label>
+                    <label class="check-label check-label-compact">
+                      <input type="checkbox" id="chk-subtitles" checked />
+                      <span>Субтитры</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="primary-actions">
+              <div class="primary-info">
+                <div class="section-label">Папка вывода</div>
+                <div class="path-picker primary-path-picker">
+                  <input type="text" id="input-outdir" value="" readonly />
+                  <button class="btn btn-ghost btn-square" id="btn-pick-dir" title="Выбрать папку вывода">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+                <div class="action-cluster">
+                  <label class="field-stack compact-field action-format-field" for="select-format">
+                    <span class="field-label" id="format-select-label">Формат</span>
+                    <div class="format-select" id="format-select-wrap">
+                      <button
+                        type="button"
+                        class="format-select-trigger"
+                        id="format-select-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="format-select-label format-select-value"
+                      >
+                        <span class="format-select-value" id="format-select-value">Markdown</span>
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path d="M5.5 7.5 10 12l4.5-4.5" />
+                        </svg>
+                      </button>
+                      <div class="format-select-menu" id="format-select-menu" role="listbox" aria-label="Формат">
+                        <button type="button" class="format-select-option" data-value="md" role="option" aria-selected="true">Markdown</button>
+                        <button type="button" class="format-select-option" data-value="txt" role="option" aria-selected="false">Plain Text</button>
+                      </div>
+                      <select id="select-format" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                        <option value="md">Markdown</option>
+                        <option value="txt">Plain Text</option>
+                      </select>
+                    </div>
+                  </label>
+                  <button class="btn btn-primary" id="btn-start">
+                    Экспорт
+                  </button>
+                <button class="btn btn-stop" id="btn-stop" hidden>Остановить</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="queue-pane" id="queue-section">
+            <div class="pane-heading queue-heading">
+              <h2>Очередь</h2>
+            </div>
+
+            <div class="queue-top-actions">
+              <button class="btn btn-ghost btn-sm text-danger" id="btn-clear">Очистить</button>
+            </div>
+
+            <div class="queue-list-container">
+              <div class="queue-list" id="queue-list" hidden></div>
+
+              <div class="empty-state" id="empty-state">
+                <div class="empty-title">Очередь пуста</div>
+                <div class="empty-description">Добавьте одну или несколько ссылок слева, чтобы подготовить экспорт.</div>
+              </div>
+            </div>
+
+            <div class="queue-footer" id="queue-footer">
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <div class="progress-details" id="progress-details">
+                <span id="progress-text">Ожидание...</span>
+                <span class="status-summary">
+                  <span id="stat-processed">0</span> готово · <span id="stat-comments">0</span> комментариев
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="log-panel-collapsible" id="log-panel" hidden>
+        <div class="log-panel-header">
+          <h3>Журнал</h3>
+          <span class="log-panel-hint">Технические сообщения во время обработки</span>
+        </div>
+        <textarea class="mono-area" id="log-area" readonly placeholder="Журнал работы..."></textarea>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modal-settings">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-header">
+      <div class="modal-heading">
+        <h3 id="settings-title">Настройки экспорта</h3>
+        <p>Дополнительные параметры обработки, сводки и пауз между запросами.</p>
+      </div>
+      <button class="toolbar-button" id="btn-close-settings" title="Закрыть настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <section class="settings-section">
+        <h4>Комментарии и итоговые файлы</h4>
+        <div class="settings-group">
+          <div class="form-group">
+            <div class="form-label" id="sort-select-label">Сортировка комментариев</div>
+            <div class="format-select select-below settings-select" id="sort-select-wrap">
+              <button
+                type="button"
+                class="format-select-trigger"
+                id="sort-select-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="sort-select-label sort-select-value"
+              >
+                <span class="format-select-value" id="sort-select-value">Сначала новые</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5.5 7.5 10 12l4.5-4.5" />
+                </svg>
+              </button>
+              <div class="format-select-menu" id="sort-select-menu" role="listbox" aria-label="Сортировка комментариев">
+                <button type="button" class="format-select-option" data-value="recent" role="option" aria-selected="true">Сначала новые</button>
+                <button type="button" class="format-select-option" data-value="popular" role="option" aria-selected="false">Сначала популярные</button>
+              </div>
+              <select id="select-sort" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                <option value="recent">Сначала новые</option>
+                <option value="popular">Сначала популярные</option>
+              </select>
+            </div>
+          </div>
+          <div class="settings-list">
+            <label class="check-label">
+              <input type="checkbox" id="chk-master" checked />
+              <span>Сохранять в общий файл</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-summary" checked />
+              <span>Создавать файл summary</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-open-after" />
+              <span>Открывать папку после завершения</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="chk-success-sound" />
+              <span>Звук успешного завершения</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h4>Лимиты и паузы</h4>
+        <div class="settings-group">
+          <div class="form-group">
+            <div class="form-label">Максимум элементов на видео</div>
+            <select id="select-limit">
+              <option value="0">Без лимита</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="500">500</option>
+              <option value="1000">1000</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <div class="form-label">Пауза между запросами (мс)</div>
+              <input type="number" id="input-req-sleep" value="20" min="0" max="5000" />
+            </div>
+            <div class="form-group">
+              <div class="form-label">Пауза между видео (мс)</div>
+              <input type="number" id="input-between-sleep" value="500" min="0" max="10000" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="results-tbody" hidden></div>
+<textarea id="preview-area" hidden></textarea>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
