@@ -35,3 +35,5 @@ src-tauri/gen/schemas/
 *.njsproj
 *.sln
 *.sw?
+
+src-tauri/exports/
